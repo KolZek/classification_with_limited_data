@@ -1,0 +1,239 @@
+{
+  "variant": "S (P-T: 101-200 images/class)",
+  "num_classes": 7,
+  "class_names": [
+    "Cerataulina_flagellate",
+    "Chaetoceros_flagellate",
+    "Emiliania_huxleyi",
+    "Pleuronema_sp",
+    "Strombidium_oculatum",
+    "Strombidium_wulffi",
+    "dino_large1"
+  ],
+  "total_images": 1043,
+  "use_augmentation": false,
+  "augmentation_comparison": [
+    {
+      "Experiment": "CustomCNN_no_aug",
+      "Augmentation": false,
+      "Best Epoch": 38,
+      "Final Train Acc": 0.8822,
+      "Best Val Macro F1": 0.8072,
+      "Test Accuracy": 0.8089,
+      "Test Bal. Acc": 0.8035,
+      "Test Macro F1": 0.8089
+    },
+    {
+      "Experiment": "CustomCNN_with_aug",
+      "Augmentation": true,
+      "Best Epoch": 46,
+      "Final Train Acc": 0.7205,
+      "Best Val Macro F1": 0.742,
+      "Test Accuracy": 0.7707,
+      "Test Bal. Acc": 0.7601,
+      "Test Macro F1": 0.7685
+    }
+  ],
+  "custom_cnn_experiments": [
+    {
+      "Experiment": "CustomCNN_GELU_bs16",
+      "Activation": "GELU",
+      "Batch Size": 16,
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.3,
+      "Best Epoch": 46,
+      "Val Macro F1": 0.8666,
+      "Test Acc": 0.8535,
+      "Test BalAcc": 0.8567,
+      "Test Macro F1": 0.8509
+    },
+    {
+      "Experiment": "CustomCNN_GELU_bs16_SGD_lr1e2_drop03",
+      "Activation": "GELU",
+      "Batch Size": 16,
+      "Optimizer": "SGD",
+      "LR": 0.01,
+      "Dropout": 0.3,
+      "Best Epoch": 46,
+      "Val Macro F1": 0.8609,
+      "Test Acc": 0.828,
+      "Test BalAcc": 0.8247,
+      "Test Macro F1": 0.8215
+    },
+    {
+      "Experiment": "CustomCNN_GELU_bs16_AdamW_lr5e4_drop05",
+      "Activation": "GELU",
+      "Batch Size": 16,
+      "Optimizer": "AdamW",
+      "LR": 0.0005,
+      "Dropout": 0.5,
+      "Best Epoch": 45,
+      "Val Macro F1": 0.8495,
+      "Test Acc": 0.8344,
+      "Test BalAcc": 0.8306,
+      "Test Macro F1": 0.8309
+    },
+    {
+      "Experiment": "CustomCNN_act_GELU",
+      "Activation": "GELU",
+      "Batch Size": 32,
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.3,
+      "Best Epoch": 50,
+      "Val Macro F1": 0.834,
+      "Test Acc": 0.8153,
+      "Test BalAcc": 0.8145,
+      "Test Macro F1": 0.8125
+    },
+    {
+      "Experiment": "CustomCNN_GELU_bs64",
+      "Activation": "GELU",
+      "Batch Size": 64,
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.3,
+      "Best Epoch": 50,
+      "Val Macro F1": 0.8217,
+      "Test Acc": 0.8535,
+      "Test BalAcc": 0.8473,
+      "Test Macro F1": 0.8504
+    },
+    {
+      "Experiment": "CustomCNN_act_LeakyReLU",
+      "Activation": "LeakyReLU",
+      "Batch Size": 32,
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.3,
+      "Best Epoch": 50,
+      "Val Macro F1": 0.8086,
+      "Test Acc": 0.7898,
+      "Test BalAcc": 0.7852,
+      "Test Macro F1": 0.7861
+    },
+    {
+      "Experiment": "CustomCNN_no_aug",
+      "Activation": "ReLU",
+      "Batch Size": 32,
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.3,
+      "Best Epoch": 38,
+      "Val Macro F1": 0.8072,
+      "Test Acc": 0.8089,
+      "Test BalAcc": 0.8035,
+      "Test Macro F1": 0.8089
+    }
+  ],
+  "final_comparison": [
+    {
+      "Model": "Custom CNN",
+      "Trainable layers": "All (from scratch)",
+      "Batch size": 16,
+      "Activation": "GELU",
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.3,
+      "Augmentation": false,
+      "Best epoch": 46,
+      "Accuracy": 0.8535,
+      "Balanced Acc": 0.8567,
+      "Precision": 0.8561,
+      "Recall": 0.8567,
+      "Macro F1": 0.8509
+    },
+    {
+      "Model": "ResNet18",
+      "Trainable layers": "FC",
+      "Batch size": 32,
+      "Activation": "ReLU",
+      "Optimizer": "AdamW",
+      "LR": 0.001,
+      "Dropout": 0.0,
+      "Augmentation": false,
+      "Best epoch": 24,
+      "Accuracy": 0.8981,
+      "Balanced Acc": 0.8896,
+      "Precision": 0.9142,
+      "Recall": 0.8896,
+      "Macro F1": 0.8946
+    },
+    {
+      "Model": "ResNet18",
+      "Trainable layers": "layer4 + FC",
+      "Batch size": 32,
+      "Activation": "ReLU",
+      "Optimizer": "AdamW",
+      "LR": 0.0003,
+      "Dropout": 0.0,
+      "Augmentation": false,
+      "Best epoch": 7,
+      "Accuracy": 0.949,
+      "Balanced Acc": 0.9513,
+      "Precision": 0.953,
+      "Recall": 0.9513,
+      "Macro F1": 0.9511
+    },
+    {
+      "Model": "ResNet18",
+      "Trainable layers": "layer3-4 + FC",
+      "Batch size": 32,
+      "Activation": "ReLU",
+      "Optimizer": "AdamW",
+      "LR": 0.0001,
+      "Dropout": 0.0,
+      "Augmentation": false,
+      "Best epoch": 13,
+      "Accuracy": 0.9363,
+      "Balanced Acc": 0.9367,
+      "Precision": 0.9412,
+      "Recall": 0.9367,
+      "Macro F1": 0.9371
+    },
+    {
+      "Model": "ResNet18",
+      "Trainable layers": "Full fine-tuning",
+      "Batch size": 32,
+      "Activation": "ReLU",
+      "Optimizer": "AdamW",
+      "LR": 0.0001,
+      "Dropout": 0.0,
+      "Augmentation": false,
+      "Best epoch": 7,
+      "Accuracy": 0.9618,
+      "Balanced Acc": 0.9633,
+      "Precision": 0.9633,
+      "Recall": 0.9633,
+      "Macro F1": 0.9627
+    }
+  ],
+  "overall_best_model": "ResNet18_Full",
+  "overall_best_per_class_f1": {
+    "Cerataulina_flagellate": 0.9545454545454546,
+    "Chaetoceros_flagellate": 0.9545454545454546,
+    "Emiliania_huxleyi": 1.0,
+    "Pleuronema_sp": 1.0,
+    "Strombidium_oculatum": 0.9130434782608695,
+    "Strombidium_wulffi": 0.9166666666666666,
+    "dino_large1": 1.0
+  },
+  "top_confused_pairs": [
+    {
+      "count": 2,
+      "true": "Strombidium_wulffi",
+      "pred": "Strombidium_oculatum"
+    },
+    {
+      "count": 2,
+      "true": "Strombidium_oculatum",
+      "pred": "Strombidium_wulffi"
+    },
+    {
+      "count": 2,
+      "true": "Chaetoceros_flagellate",
+      "pred": "Cerataulina_flagellate"
+    }
+  ]
+}
